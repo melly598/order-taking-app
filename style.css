@@ -1,0 +1,512 @@
+
+/***************************************
+ * GLOBAL
+ ***************************************/
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    width: 100%;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+    color: #1e293b;
+    padding: 30px 16px;
+    width: 100%;
+    min-width: 320px;
+}
+
+.container {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+
+/***************************************
+ * HEADER
+ ***************************************/
+
+.header {
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    font-size: 30px;
+    margin-bottom: 6px;
+}
+
+.header p {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+
+/***************************************
+ * SECTIONS
+ ***************************************/
+
+.section {
+    background: white;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    min-width: 0;
+}
+
+.section h2 {
+    font-size: 19px;
+    margin-bottom: 18px;
+}
+
+.section h3 {
+    font-size: 15px;
+    margin: 22px 0 12px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+
+/***************************************
+ * INPUTS
+ ***************************************/
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+input {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    padding: 12px;
+    font-size: 16px;
+    outline: none;
+    background: white;
+    font-family: inherit;
+}
+
+input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.1);
+}
+
+#orderName {
+    max-width: 500px;
+}
+
+
+/***************************************
+ * PRODUCT GRID
+ ***************************************/
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    width: 100%;
+}
+
+.product-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 14px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.product-image {
+    width: 115px;
+    height: 115px;
+    object-fit: cover;
+    border-radius: 8px;
+    background: #f1f5f9;
+    flex-shrink: 0;
+}
+
+.product-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.product-info h3 {
+    font-size: 16px;
+    margin: 3px 0 7px;
+    overflow-wrap: anywhere;
+    line-height: 1.4;
+}
+
+.product-price {
+    font-size: 14px;
+    font-weight: 600;
+    color: #2563eb;
+}
+
+.product-sold {
+    color: #94a3b8;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+
+/***************************************
+ * QUANTITY CONTROLS
+ ***************************************/
+
+.quantity-controls {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+}
+
+.quantity-button {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    border: none;
+    border-radius: 6px;
+    background: #e2e8f0;
+    font-size: 19px;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+.quantity-button:hover {
+    background: #cbd5e1;
+}
+
+.quantity-input {
+    width: 55px;
+    text-align: center;
+    padding: 7px 3px;
+}
+
+
+/***************************************
+ * ORDER SUMMARY
+ ***************************************/
+
+.summary-items {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 14px;
+}
+
+.summary-row span {
+    color: #64748b;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.summary-row strong {
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.total-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    border-top: 1px solid #e2e8f0;
+    padding-top: 16px;
+    margin-top: 16px;
+    font-size: 17px;
+}
+
+.total-row strong {
+    font-size: 20px;
+}
+
+
+/***************************************
+ * PAYMENT
+ ***************************************/
+
+.payment-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 15px;
+}
+
+.voucher-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.input-group {
+    min-width: 0;
+}
+
+.payment-results {
+    background: #f8fafc;
+    border-radius: 9px;
+    padding: 17px;
+    margin-top: 22px;
+}
+
+.result-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    font-size: 14px;
+}
+
+.result-row span {
+    color: #64748b;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.result-row strong {
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.highlight strong {
+    color: #2563eb;
+}
+
+.result-row.total-row {
+    margin-top: 8px;
+    padding-top: 15px;
+}
+
+
+/***************************************
+ * BUTTONS
+ ***************************************/
+
+button {
+    cursor: pointer;
+    font-family: inherit;
+    touch-action: manipulation;
+}
+
+.secondary-button {
+    border: 1px solid #cbd5e1;
+    background: white;
+    padding: 10px 14px;
+    border-radius: 7px;
+    font-size: 13px;
+    min-height: 40px;
+}
+
+.secondary-button:hover {
+    background: #f1f5f9;
+}
+
+.submit-button {
+    width: 100%;
+    border: none;
+    background: #2563eb;
+    color: white;
+    padding: 15px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    min-height: 48px;
+}
+
+.submit-button:hover {
+    background: #1d4ed8;
+}
+
+.submit-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+/***************************************
+ * MESSAGES
+ ***************************************/
+
+.message {
+    padding: 13px;
+    border-radius: 7px;
+    margin-bottom: 15px;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.message.hidden {
+    display: none;
+}
+
+.message.success {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.message.error {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.message.loading {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.loading,
+.muted {
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+.error {
+    color: #dc2626;
+}
+
+
+/***************************************
+ * TABLET RESPONSIVE
+ ***************************************/
+
+@media (max-width: 900px) {
+
+    body {
+        padding: 22px 14px;
+    }
+
+    .container {
+        max-width: 100%;
+    }
+
+    .section {
+        padding: 20px;
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .product-image {
+        width: 90px;
+        height: 90px;
+    }
+
+    .product-card {
+        gap: 10px;
+        padding: 11px;
+    }
+
+}
+
+
+/***************************************
+ * MOBILE RESPONSIVE
+ ***************************************/
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 15px 10px;
+    }
+
+    .header {
+        margin-bottom: 20px;
+    }
+
+    .header h1 {
+        font-size: 25px;
+    }
+
+    .section {
+        padding: 17px;
+        margin-bottom: 15px;
+    }
+
+    .section h2 {
+        font-size: 18px;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+    }
+
+    .product-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .product-image {
+        width: 100px;
+        height: 100px;
+    }
+
+    .payment-grid,
+    .voucher-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .payment-results {
+        padding: 13px;
+    }
+
+    .total-row strong {
+        font-size: 18px;
+    }
+
+}
+
+
+/***************************************
+ * SMALL MOBILE
+ ***************************************/
+
+@media (max-width: 360px) {
+
+    .product-image {
+        width: 80px;
+        height: 80px;
+    }
+
+    .product-card {
+        gap: 10px;
+        padding: 10px;
+    }
+
+    .section {
+        padding: 14px;
+    }
+
+}
