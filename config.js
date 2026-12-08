@@ -1,3 +1,3 @@
 const CONFIG = {
-    API_URL: "https://script.google.com/macros/s/AKfycbwBBuDsupTwm5F394_Jurg_HJPNml5-15S36xrmcLEmuVW6jc0ytAn4dVmhQC9ePxlVtw/exec"
+    API_URL: "https://script.google.com/macros/s/AKfycbywwkC4d7monVdtVX0RqxzNpMYmEeEiuIBAc7jyNB8NNufPN-ZKzm4AC0gwBFFhXTl5/exec"
 };
