@@ -306,7 +306,7 @@ input:focus {
     flex: 1;
     min-width: 0;
     width: 100%;
-    padding: 9px 9px;
+    padding: 8.5px 10px;
 
     text-align: center;
     box-sizing: border-box;
