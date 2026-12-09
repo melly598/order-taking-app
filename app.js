@@ -44,8 +44,16 @@ function formatRupiah(value) {
 
 function trimName(name) {
 
-    const index = name.indexOf(" (");
-    return index !== -1 ? name.slice(0, index) : name;
+    const index = name.indexOf(" +");
+    const index2 = name.indexOf(" (");
+
+    if (index !== -1) {
+        return name.slice(0, index);
+    } else if (index2 !== -1) {
+        return name.slice(0, index2);
+    } else {
+        return name;
+    }
 
 }
 
