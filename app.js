@@ -42,6 +42,12 @@ function formatRupiah(value) {
 
 }
 
+function trimName(name) {
+
+    const index = name.indexOf(" (");
+    return index !== -1 ? name.slice(0, index) : name;
+
+}
 
 /***************************************
  * LOAD PRODUCTS
@@ -122,7 +128,7 @@ function renderProducts() {
 
         const name = document.createElement("h3");
 
-        name.textContent = product.name;
+        name.textContent = trimName(product.name);
 
 
         const price = document.createElement("p");
@@ -279,21 +285,104 @@ function setQuantity(id, value) {
 
 
 /***************************************
+ * PAYMENT PLUS/MINUS BUTTONS
+ ***************************************/
+
+document.querySelectorAll(".payment-step-button").forEach(button => {
+    button.addEventListener("click", () => {
+        const targetId = button.dataset.target;
+        const step = Number(button.dataset.step);
+
+        const input = document.getElementById(targetId);
+
+        if (!input) return;
+
+        let currentValue;
+
+        if (targetId === "cashPaid") {
+            currentValue = parseMoney(input.value);
+        } else {
+            currentValue = Number(input.value) || 0;
+        }
+
+        const newValue = Math.max(0, currentValue + step);
+
+        if (targetId === "cashPaid") {
+            input.value = formatMoney(newValue);
+        } else {
+            input.value = newValue;
+        }
+
+        updateCalculations();
+    });
+});
+
+
+/***************************************
  * GET PAYMENT INPUTS
  ***************************************/
 
 function getPaymentInputs() {
-
     return {
+        cashPaid: parseMoney(
+            document.getElementById("cashPaid").value
+        ),
 
-        cashPaid: Number(cashPaidInput.value),
+        voucher50k: Number(
+            document.getElementById("voucher50k").value
+        ) || 0,
 
-        voucher50k: Number(voucher50kInput.value),
-
-        voucher10k: Number(voucher10kInput.value)
-
+        voucher10k: Number(
+            document.getElementById("voucher10k").value
+        ) || 0
     };
+}
 
+
+/***************************************
+ * CASH FORMATTING
+ ***************************************/
+
+// Convert formatted cash into a number
+function parseMoney(value) {
+    return Number(String(value).replace(/\D/g, "")) || 0;
+}
+
+// Format numbers using Indonesian thousands separators
+function formatMoney(value) {
+    return Math.max(0, Math.floor(value))
+        .toString()
+        .replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+}
+
+// Format cash while preserving cursor position
+function formatCashInput(input) {
+    const oldValue = input.value;
+    const cursor = input.selectionStart ?? oldValue.length;
+
+    const digitsBeforeCursor = oldValue
+        .slice(0, cursor)
+        .replace(/\D/g, "").length;
+
+    const digits = oldValue.replace(/\D/g, "");
+
+    const formatted = digits ? formatMoney(Number(digits)) : "";
+
+    input.value = formatted;
+
+    let newCursor = 0;
+    let digitCount = 0;
+
+    while (newCursor < formatted.length &&
+           digitCount < digitsBeforeCursor) {
+        if (/\d/.test(formatted[newCursor])) {
+            digitCount++;
+        }
+
+        newCursor++;
+    }
+
+    input.setSelectionRange(newCursor, newCursor);
 }
 
 
@@ -784,6 +873,10 @@ voucher10kInput.addEventListener(
     updateCalculations
 );
 
+cashPaidInput.addEventListener("input", () => {
+    formatCashInput(cashPaidInput);
+    updateCalculations();
+});
 
 submitButton.addEventListener(
     "click",
