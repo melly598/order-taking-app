@@ -1,4 +1,3 @@
-
 /***************************************
  * GLOBAL
  ***************************************/
@@ -9,24 +8,17 @@
     padding: 0;
 }
 
-html {
-    width: 100%;
-    -webkit-text-size-adjust: 100%;
-}
-
 body {
     font-family: Arial, sans-serif;
     background: #f4f6f9;
     color: #1e293b;
     padding: 30px 16px;
-    width: 100%;
-    min-width: 320px;
 }
 
 .container {
     width: 100%;
     max-width: 1000px;
-    margin: 0 auto;
+    margin: auto;
 }
 
 
@@ -46,7 +38,6 @@ body {
 .header p {
     color: #64748b;
     font-size: 14px;
-    line-height: 1.5;
 }
 
 
@@ -60,7 +51,6 @@ body {
     padding: 24px;
     margin-bottom: 20px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-    min-width: 0;
 }
 
 .section h2 {
@@ -78,7 +68,6 @@ body {
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    flex-wrap: wrap;
 }
 
 
@@ -94,17 +83,13 @@ label {
 }
 
 input {
-    display: block;
     width: 100%;
-    max-width: 100%;
-    min-width: 0;
     border: 1px solid #cbd5e1;
     border-radius: 7px;
-    padding: 12px;
-    font-size: 16px;
+    padding: 11px 12px;
+    font-size: 15px;
     outline: none;
     background: white;
-    font-family: inherit;
 }
 
 input:focus {
@@ -125,26 +110,23 @@ input:focus {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 16px;
-    width: 100%;
 }
 
 .product-card {
     display: flex;
-    align-items: flex-start;
     gap: 15px;
     padding: 14px;
     border: 1px solid #e2e8f0;
     border-radius: 10px;
     min-width: 0;
-    overflow: hidden;
 }
 
 .product-image {
     width: 115px;
     height: 115px;
-    object-fit: cover;
+    object-fit: contain;
     border-radius: 8px;
-    background: #f1f5f9;
+    background: #fff;
     flex-shrink: 0;
 }
 
@@ -157,7 +139,6 @@ input:focus {
     font-size: 16px;
     margin: 3px 0 7px;
     overflow-wrap: anywhere;
-    line-height: 1.4;
 }
 
 .product-price {
@@ -182,19 +163,16 @@ input:focus {
     align-items: center;
     gap: 7px;
     margin-top: 12px;
-    flex-wrap: wrap;
 }
 
 .quantity-button {
-    width: 36px;
-    height: 36px;
-    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
     border: none;
     border-radius: 6px;
     background: #e2e8f0;
     font-size: 19px;
     cursor: pointer;
-    touch-action: manipulation;
 }
 
 .quantity-button:hover {
@@ -216,7 +194,6 @@ input:focus {
     display: flex;
     flex-direction: column;
     gap: 12px;
-    min-width: 0;
 }
 
 .summary-row {
@@ -228,20 +205,16 @@ input:focus {
 
 .summary-row span {
     color: #64748b;
-    min-width: 0;
-    overflow-wrap: anywhere;
 }
 
 .summary-row strong {
     text-align: right;
-    overflow-wrap: anywhere;
 }
 
 .total-row {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 12px;
     border-top: 1px solid #e2e8f0;
     padding-top: 16px;
     margin-top: 16px;
@@ -257,15 +230,9 @@ input:focus {
  * PAYMENT
  ***************************************/
 
-.payment-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 15px;
-}
-
 .voucher-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr 1fr 1fr;
     gap: 15px;
 }
 
@@ -283,7 +250,6 @@ input:focus {
 .result-row {
     display: flex;
     justify-content: space-between;
-    align-items: center;
     gap: 12px;
     padding: 10px 0;
     font-size: 14px;
@@ -291,13 +257,10 @@ input:focus {
 
 .result-row span {
     color: #64748b;
-    min-width: 0;
-    overflow-wrap: anywhere;
 }
 
 .result-row strong {
     text-align: right;
-    overflow-wrap: anywhere;
 }
 
 .highlight strong {
@@ -311,22 +274,63 @@ input:focus {
 
 
 /***************************************
+ * PAYMENT QUANTITY CONTROLS
+ ***************************************/
+
+.payment-quantity-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+}
+
+.payment-step-button {
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 6px;
+    background: #e2e8f0;
+    font-size: 19px;
+    cursor: pointer;
+}
+
+.payment-step-button:hover {
+    background: #cbd5e1;
+}
+
+.payment-step-button:active {
+    background: #d5d5d5;
+}
+
+.payment-quantity-controls input {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+
+    text-align: center;
+    box-sizing: border-box;
+}
+
+#voucher50k, #voucher10k {
+    padding-left: 27px;
+}
+
+
+/***************************************
  * BUTTONS
  ***************************************/
 
 button {
     cursor: pointer;
     font-family: inherit;
-    touch-action: manipulation;
 }
 
 .secondary-button {
     border: 1px solid #cbd5e1;
     background: white;
-    padding: 10px 14px;
+    padding: 9px 12px;
     border-radius: 7px;
     font-size: 13px;
-    min-height: 40px;
 }
 
 .secondary-button:hover {
@@ -342,7 +346,6 @@ button {
     border-radius: 8px;
     font-size: 16px;
     font-weight: 600;
-    min-height: 48px;
 }
 
 .submit-button:hover {
@@ -398,53 +401,13 @@ button {
 
 
 /***************************************
- * TABLET RESPONSIVE
+ * RESPONSIVE
  ***************************************/
 
-@media (max-width: 900px) {
-
-    body {
-        padding: 22px 14px;
-    }
-
-    .container {
-        max-width: 100%;
-    }
-
-    .section {
-        padding: 20px;
-    }
-
-    .product-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
-    }
-
-    .product-image {
-        width: 90px;
-        height: 90px;
-    }
-
-    .product-card {
-        gap: 10px;
-        padding: 11px;
-    }
-
-}
-
-
-/***************************************
- * MOBILE RESPONSIVE
- ***************************************/
-
-@media (max-width: 600px) {
+@media (max-width: 650px) {
 
     body {
         padding: 15px 10px;
-    }
-
-    .header {
-        margin-bottom: 20px;
     }
 
     .header h1 {
@@ -453,19 +416,10 @@ button {
 
     .section {
         padding: 17px;
-        margin-bottom: 15px;
-    }
-
-    .section h2 {
-        font-size: 18px;
-    }
-
-    .section-heading {
-        align-items: flex-start;
     }
 
     .product-grid {
-        grid-template-columns: minmax(0, 1fr);
+        grid-template-columns: 1fr;
     }
 
     .product-image {
@@ -475,23 +429,10 @@ button {
 
     .payment-grid,
     .voucher-grid {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
-    .payment-results {
-        padding: 13px;
-    }
-
-    .total-row strong {
-        font-size: 18px;
+        grid-template-columns: 1fr;
     }
 
 }
-
-
-/***************************************
- * SMALL MOBILE
- ***************************************/
 
 @media (max-width: 360px) {
 
@@ -503,10 +444,6 @@ button {
     .product-card {
         gap: 10px;
         padding: 10px;
-    }
-
-    .section {
-        padding: 14px;
     }
 
 }
